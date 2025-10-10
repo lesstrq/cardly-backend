@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from app.api.schemas.flashcards import FlashcardCreation, FlashcardResponse
+from app.api.flashcards.schemas import FlashcardCreation, FlashcardResponse
 from app.db.database import get_async_session
 from app.db.models import Flashcard
 

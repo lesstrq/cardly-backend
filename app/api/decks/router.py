@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from app.api.schemas.decks import DeckCreation, DeckResponse, DeckUpdate
-from app.api.schemas.flashcards import FlashcardResponse
+from app.api.decks.schemas import DeckCreation, DeckResponse, DeckUpdate
+from app.api.flashcards.schemas import FlashcardResponse
 from app.db.database import get_async_session
 from app.db.models import Deck, Flashcard
 

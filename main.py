@@ -1,11 +1,12 @@
 from fastapi import FastAPI
-from app.api.endpoints.auth import auth_router
-from app.api.endpoints.decks import decks_router
-from app.api.endpoints.flashcards import flashcards_router
-
+from app.api.auth.router import auth_router
+from app.api.decks.router import decks_router
+from app.api.flashcards.router import flashcards_router
+from app.api.users.router import users_router
 
 app = FastAPI()
 
 app.include_router(auth_router)
 app.include_router(decks_router)
 app.include_router(flashcards_router)
+app.include_router(users_router)

@@ -2,7 +2,7 @@ from pydantic import BaseModel, model_validator
 from typing_extensions import Self
 import datetime
 from typing import List
-from app.api.schemas.flashcards import FlashcardResponse
+from app.api.flashcards.schemas import FlashcardResponse
 
 
 class DeckCreation(BaseModel):

@@ -1,7 +1,9 @@
 # Folders
-__pycache__
-.venv
-.git
+__pycache__/
+.venv/
+.git/
+app/certs/
+.ruff_cache/
 
 # Files
 .env

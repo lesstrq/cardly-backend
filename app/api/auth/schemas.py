@@ -3,6 +3,11 @@ from typing_extensions import Self
 import datetime
 
 
+class TokenInfo(BaseModel):
+    access_token: str
+    token_type: str
+
+
 class UserAuth(BaseModel):
     username: str | None = None
     email: str | None = None
