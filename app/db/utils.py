@@ -1,6 +1,7 @@
 from fastapi import Depends
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.sql import func
 
 from app.db.database import get_async_session
 from app.db.models import User
@@ -36,3 +37,14 @@ async def get_user_by_email(email: str, session: AsyncSession) -> User | None:
     result = await session.execute(select(User).where(User.email == email))
     user = result.first()
     return user[0] if user else None
+
+
+async def user_verified_email(email: str, session: AsyncSession) -> int:
+    result = await session.execute(select(User).where(User.email == email))
+    user: User = result.scalar_one_or_none()
+    if user:
+        user.email_verified_at = func.now()
+        await session.commit()
+        await session.refresh(user)
+        return 0
+    raise Exception

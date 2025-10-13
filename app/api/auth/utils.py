@@ -11,6 +11,7 @@ from app.db.database import get_async_session
 
 http_bearer = HTTPBearer()
 
+
 def encode_jwt(
     payload: dict,
     private_key: str = settings.auth_jwt.private_key_path.read_text(),
@@ -47,39 +48,37 @@ def hash_password(password: str) -> bytes:
 def validate_password(password: str, hashed_password: bytes) -> bool:
     return bcrypt.checkpw(password.encode(), hashed_password)
 
+
 def get_current_token_payload(
-        credentials: HTTPAuthorizationCredentials = Depends(http_bearer)
-    ) -> dict:
+    credentials: HTTPAuthorizationCredentials = Depends(http_bearer),
+) -> dict:
     token = credentials.credentials
     print(token)
-    payload = decode_jwt(
-        token=token
-    )
+    payload = decode_jwt(token=token)
     return payload
 
+
 async def get_current_auth_user(
-        payload: dict = Depends(get_current_token_payload),
-        session: AsyncSession = Depends(get_async_session)
+    payload: dict = Depends(get_current_token_payload),
+    session: AsyncSession = Depends(get_async_session),
 ) -> UserSchema:
     id = payload.get("sub")
     if id.isdigit():
         id = int(id)
     else:
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="token invalid"
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="token invalid"
         )
     user = await get_user_by_id(id, session)
     if user:
         return UserSchema(
-        id=user.id,
-        email=user.email,
-        username=user.username,
-        signup_date=user.signup_date,
-        is_admin=user.is_admin,
-        status_id=user.status_id,
+            id=user.id,
+            email=user.email,
+            username=user.username,
+            signup_date=user.signup_date,
+            is_admin=user.is_admin,
+            status_id=user.status_id,
         )
     raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="token invalid"
-        )
+        status_code=status.HTTP_401_UNAUTHORIZED, detail="token invalid"
+    )

@@ -9,7 +9,6 @@ class DeckCreation(BaseModel):
     title: str
     description: str | None = None
     is_public: bool
-    owner_id: int
 
 
 class DeckResponse(BaseModel):

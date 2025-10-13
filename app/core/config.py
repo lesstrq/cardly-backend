@@ -16,11 +16,12 @@ class AuthJWT(BaseModel):
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=find_dotenv())
     DATABASE_URL: str
+    SECRET_KEY: str
     auth_jwt: AuthJWT = AuthJWT()
 
-    @property
-    def DATABASE_URL(self):
-        return self.DATABASE_URL
+    # @property
+    # def DATABASE_URL(self):
+    #     return self.DATABASE_URL
 
 
 settings = Settings()

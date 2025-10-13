@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 import datetime
 
+
 class UserSchema(BaseModel):
     id: int
     email: str

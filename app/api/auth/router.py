@@ -9,6 +9,10 @@ from app.db.models import User
 import app.api.auth.utils as auth_utils
 import app.db.utils as db_utils
 
+from app.mailing.mailing import send_verification_email
+from app.mailing.mailing import confirm_verification_token
+
+
 auth_router = APIRouter(prefix="/auth")
 
 
@@ -43,6 +47,8 @@ async def register(
     await session.commit()
     await session.refresh(new_user)
 
+    await send_verification_email(fields.email)
+
     return {
         "id": new_user.id,
         "username": new_user.username,
@@ -75,3 +81,15 @@ async def login(user: User = Depends(validate_auth_user), response_model=TokenIn
     jwt_payload = {"sub": str(user.id), "username": user.username, "email": user.email}
     token = auth_utils.encode_jwt(payload=jwt_payload)
     return TokenInfo(access_token=token, token_type="Bearer")
+
+
+@auth_router.get("/verify-email")
+async def verify_email(token: str, session: AsyncSession = Depends(get_async_session)):
+    email = confirm_verification_token(token)
+    if email:
+        await db_utils.user_verified_email(email, session)
+        return {"result": "OK"}
+    else:
+        raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED, detail="Something went wrong"
+    )

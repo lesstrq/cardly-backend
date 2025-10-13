@@ -26,13 +26,15 @@ class User(Base):
         DateTime, nullable=False, server_default=func.now()
     )
     # signup_date = Column(DateTime, nullable=False, server_default=func.now())
-    email_verified_at: Mapped[datetime.datetime]
+    email_verified_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime, nullable=True
+    )
     # email_verified_at = Column(DateTime)
     password_hash: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
     # password_hash = Column(LargeBinary, nullable=False)
     is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False)
     # is_admin = Column(Boolean, nullable=False)
-    avatar_filename: Mapped[str]
+    avatar_filename: Mapped[str] = mapped_column(String, nullable=True)
     # avatar_filename = Column(String)
     status_id: Mapped[int] = mapped_column(Integer, ForeignKey("status.id"))
     # status_id = Column(Integer, ForeignKey('status.id'))
@@ -50,7 +52,7 @@ class Deck(Base):
     # id = Column(Integer, primary_key=True)
     title: Mapped[str] = mapped_column(String, nullable=False)
     # title = Column(String, nullable=False)
-    description: Mapped[str]
+    description: Mapped[str] = mapped_column(String, nullable=True)
     # description = Column(String)
     is_public: Mapped[bool] = mapped_column(Boolean, nullable=False)
     # is_public = Column(Boolean, nullable=False)
