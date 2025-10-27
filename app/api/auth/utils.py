@@ -18,6 +18,7 @@ def encode_jwt(
     algorithm: str = settings.auth_jwt.algorithm,
     expire_minutes: int = settings.auth_jwt.access_token_expire_minutes,
     expire_timedelta: timedelta | None = None,
+    token_type: str = "access"
 ):
     to_encode = payload.copy()
     now = datetime.now(UTC)
@@ -25,7 +26,7 @@ def encode_jwt(
         expire = now + expire_timedelta
     else:
         expire = now + timedelta(minutes=expire_minutes)
-    to_encode.update(exp=expire, iat=now)
+    to_encode.update(exp=expire, iat=now, type=token_type)
     encoded = jwt.encode(to_encode, private_key, algorithm)
     return encoded
 
@@ -82,3 +83,11 @@ async def get_current_auth_user(
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED, detail="token invalid"
     )
+
+async def get_current_auth_user_admin(user: UserSchema = Depends(get_current_auth_user)):
+    if not user.is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="you don't have rights to perform this action"
+        )
+    return user

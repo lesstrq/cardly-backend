@@ -98,16 +98,22 @@ class Flashcard(Base):
 
 class Status(Base):
     __tablename__ = "status"
-    id = Column(Integer, primary_key=True)
-    status_name = Column(String, nullable=False)
-    users = relationship("User", back_populates="status")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    # id = Column(Integer, primary_key=True)
+    status_name: Mapped[str] = mapped_column(String, nullable=False)
+    # status_name = Column(String, nullable=False)
+    users: Mapped[List[User]] = relationship("User", back_populates="status", lazy="selectin")
+    # users = relationship("User", back_populates="status")
 
 
 class Tag(Base):
     __tablename__ = "tags"
-    id = Column(Integer, primary_key=True)
-    name = Column(String, nullable=False)
-    decks = relationship("Deck", secondary="deck_to_tags", back_populates="tags")
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    # id = Column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    # name = Column(String, nullable=False)
+    decks: Mapped[List[Deck]] = relationship("Deck", secondary="deck_to_tags", back_populates="tags", lazy="selectin")
+    # decks = relationship("Deck", secondary="deck_to_tags", back_populates="tags")
 
 
 class UserDeck(Base):

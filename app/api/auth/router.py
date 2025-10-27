@@ -79,9 +79,13 @@ async def validate_auth_user(
 @auth_router.post("/login")
 async def login(user: User = Depends(validate_auth_user), response_model=TokenInfo):
     jwt_payload = {"sub": str(user.id), "username": user.username, "email": user.email}
-    token = auth_utils.encode_jwt(payload=jwt_payload)
-    return TokenInfo(access_token=token, token_type="Bearer")
+    access_token = auth_utils.encode_jwt(payload=jwt_payload)
+    return TokenInfo(access_token=access_token, token_type="Bearer")
 
+
+@auth_router.post("/refresh")
+async def refresh(user: User = Depends(auth_utils.get_current_token_payload)):
+    pass
 
 @auth_router.get("/verify-email")
 async def verify_email(token: str, session: AsyncSession = Depends(get_async_session)):

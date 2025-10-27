@@ -61,7 +61,7 @@ async def get_deck(
 ):
     result = await session.execute(select(Deck).where(Deck.id == deck_id))
     deck: Deck = result.first()[0]
-    if not deck.is_public and user.id != deck.owner_id:
+    if not deck or (not deck.is_public and user.id != deck.owner_id):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You don't have rights to perform this action",
